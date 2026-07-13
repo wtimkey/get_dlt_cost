@@ -103,13 +103,6 @@ def main():
     )
 
     parser.add_argument(
-        "--output_type", 
-        choices=['print', 'csv'], 
-        default='csv',
-        help="Location of input sentences, separated by line, or if using the --demo flag, a single input sentence embedded in quotes"
-    )
-
-    parser.add_argument(
         "--output", 
         type = str,
         default='output.csv',
@@ -130,7 +123,7 @@ def main():
     print('...Done!')
 
     if(args.demo):
-        pretty_print_str = analyze(args.input, nlp, output=args.output_type, sep=args.sep)
+        pretty_print_str = analyze(args.input, nlp, output='print', sep=args.sep)
         print(pretty_print_str)
     else:
         with open(args.input, 'r') as f:
@@ -138,7 +131,7 @@ def main():
         with open(args.output, 'w') as f:
             f.write(f"Sentence{args.sep}Wordidx{args.sep}Word{args.sep}Headidx{args.sep}Head{args.sep}Dep{args.sep}Storage{args.sep}Integration{args.sep}Total\n")
             for i, sent_i in enumerate(tqdm(input_sentences)):
-                result = analyze(sent_i, nlp, output=args.output_type, sep=args.sep)
+                result = analyze(sent_i, nlp, output='csv', sep=args.sep)
                 result = '\n'.join([f'{i}{args.sep}{x}' for x in result])
                 f.write(result + '\n')
 
